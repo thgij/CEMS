@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Event Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">C</span><div><strong>CEMS</strong><small>Campus Event Management</small></div></div>
+    <nav><a href="#events">Events</a><a href="#dashboard">Dashboard</a><a href="#about">About</a></nav>
+    <div class="user-area"><span id="roleLabel">Guest Portal</span><button class="secondary-btn" id="loginBtn" type="button">Login / Sign up</button><button class="secondary-btn hidden" id="logoutBtn" type="button">Logout</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</p>
+        <h1>Make every campus<br><span>moment count.</span></h1>
+        <p>Discover events, register in seconds, and keep your digital passes in one place.</p>
+        <a class="primary-btn" href="#events">Explore events <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="ticket"><span>✦ CAMPUS FEST</span><b>Ideas meet<br>inspiration.</b><small>LEARN · BUILD · CELEBRATE</small></div></div>
+    </section>
+
+    <section class="stats" id="dashboard">
+      <article><span class="stat-icon">▦</span><div><strong id="eventCount">0</strong><small>Active events</small></div></article>
+      <article><span class="stat-icon">♧</span><div><strong id="registrationCount">0</strong><small>Registrations</small></div></article>
+      <article><span class="stat-icon">◷</span><div><strong id="pendingCount">0</strong><small>Pending approvals</small></div></article>
+    </section>
+
+    <section class="section-head" id="events">
+      <div><p class="eyebrow">WHAT'S HAPPENING</p><h2>Campus events</h2></div>
+      <div class="filters"><input id="searchInput" type="search" placeholder="Search events..."><select id="categoryFilter"><option value="All">All categories</option><option>Technical</option><option>Cultural</option><option>Sports</option><option>Workshop</option><option>Academic</option><option>Social</option></select></div>
+    </section>
+    <div id="eventGrid" class="event-grid"></div>
+
+    <section class="management" id="managementPanel">
+      <div class="section-head"><div><p class="eyebrow">EVENT WORKFLOW</p><h2 id="managementTitle">My registrations</h2></div></div>
+      <div id="managementContent" class="management-content"></div>
+    </section>
+
+    <section class="about" id="about"><div><p class="eyebrow">ONE PLATFORM, MANY POSSIBILITIES</p><h2>Campus life, organised.</h2></div><p>CEMS brings students, organisers, faculty, and institute authorities together. Submit event proposals, review requests, and manage registrations through a single demonstration portal.</p></section>
+  </main>
+
+  <footer><strong>CEMS</strong><span>Academic mini-project prototype · HTML, CSS & JavaScript</span></footer>
+
+  <dialog id="authDialog">
+    <form id="authForm">
+      <button class="close" type="button" data-close="authDialog" aria-label="Close">×</button>
+      <p class="eyebrow">ACCOUNT ACCESS</p><h2 id="authTitle">Login to CEMS</h2>
+      <div class="auth-tabs"><button type="button" class="tab active" id="showLogin">Login</button><button type="button" class="tab" id="showSignup">Create student account</button></div>
+      <label id="authNameWrap" class="hidden">Full name<input name="name" autocomplete="name" placeholder="Your full name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+      <label id="authRoleWrap">Portal role<select name="role"><option>Student</option><option>Organizer</option><option>Faculty</option><option>HOD</option><option>Principal</option><option>Chairman</option></select></label>
+      <p class="form-hint" id="authHint">Student demo account: create an account first. Demo staff logins: organizer@, faculty@, hod@, principal@ or chairman@cems.demo, password demo123.</p>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button class="primary-btn full" type="submit" id="authSubmit">Login</button>
+    </form>
+  </dialog>
+
+  <dialog id="registerDialog">
+    <form id="registrationForm">
+      <button class="close" type="button" data-close="registerDialog" aria-label="Close">×</button>
+      <p class="eyebrow">EVENT REGISTRATION</p><h2 id="dialogTitle">Register for event</h2>
+      <label>Full name<input name="name" required placeholder="Your full name"></label>
+      <label>College ID<input name="collegeId" required placeholder="e.g. IT1117A"></label>
+      <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+      <input type="hidden" name="eventId">
+      <p class="form-hint">Your digital pass will be generated after registration.</p>
+      <p class="form-error" id="registrationError" role="alert"></p>
+      <button class="primary-btn full" type="submit">Confirm registration</button>
+    </form>
+  </dialog>
+
+  <dialog id="passDialog">
+    <div class="pass-dialog">
+      <button class="close" type="button" data-close="passDialog" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR DIGITAL EVENT PASS</p><h2 id="passTitle">CampusPass</h2>
+      <p class="pass-caption" id="passDetails"></p>
+      <div id="qrCode" class="qr-box" aria-label="QR code for this event pass"></div>
+      <p class="pass-code" id="passCode"></p>
+      <p class="form-hint">This QR contains your pass details. Keep it private and show it to the event organiser.</p>
+      <button class="primary-btn full" id="downloadPass" type="button">Download QR pass</button>
+    </div>
+  </dialog>
+
+  <dialog id="proposalDialog">
+    <form id="proposalForm">
+      <button class="close" type="button" data-close="proposalDialog" aria-label="Close">×</button>
+      <p class="eyebrow">NEW PROPOSAL</p><h2>Propose an event</h2>
+      <label>Title<input name="title" required></label>
+      <label>Category<select name="category"><option>Technical</option><option>Cultural</option><option>Sports</option><option>Workshop</option><option>Academic</option><option>Social</option></select></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Venue<input name="venue" required></label>
+      <label>Fee in ₹ (0 = free)<input name="fee" type="number" min="0" value="0" required></label>
+      <label>Description<textarea name="description" rows="3" required></textarea></label>
+      <button class="primary-btn full" type="submit">Submit for approval</button>
+    </form>
+  </dialog>
+
+  <dialog id="payDialog">
+    <form id="payForm">
+      <button class="close" type="button" data-close="payDialog" aria-label="Close">×</button>
+      <p class="eyebrow">DEMO - NO REAL MONEY</p><h2 id="payTitle">Payment</h2>
+      <label>Method<select name="method"><option>UPI</option><option>Card</option><option>Cash at venue</option></select></label>
+      <button class="primary-btn full" type="submit">Confirm demo payment</button>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
